@@ -1,0 +1,7 @@
+otype: DenseGrid
+n_levels: 8,
+n_features_per_level: 4
+base_resolution: 8
+per_level_scale: 1.405
+interpolation: Smoothstep
+# n_dims_to_encode: 3

@@ -1,0 +1,27 @@
+from typing import Any
+
+import tinycudann as tcnn
+
+import drjit as dr
+import mitsuba as mi
+import torch
+import torch.nn as nn
+
+
+from nerad.mitsuba_wrapper import MitsubaWrapper, wrapper_registry
+from nerad.model.tcnn_embedding import TcnnEmbedding
+from nerad.model.multires_grid import MutliResGrid
+from nerad.utils.mitsuba_utils import vec_to_tens_safe
+from math import pi as PI
+from math import exp
+m_2PI = 2 * PI
+m_4PI = 4 * PI
+m_inv_4PI = 1 / m_4PI
+m_inv_2PI = 1 / m_2PI
+
+class MixedSphericalGaussianDistribution():
+    def __init__(self, networkoutput: torch.tensor, vMFnum: int):
+        self.viewoutput = networkoutput.contiguous().view(-1, self.network.num_functions, 4)
+        self.labd = torch.exp(self.viewoutput[..., 0])
+        self.kappa = torch.exp(self.viewoutput[..., 1])
+        self.mu = torch.sigmoid(self.viewoutput[..., 2:4])

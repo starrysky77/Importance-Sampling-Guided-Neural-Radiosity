@@ -1,0 +1,39 @@
+defaults:
+  - nerad_base
+  - pos_emb@nerad_pos: hash_grid
+  # - pos_emb@nerad_pos: dense_grid
+  - dir_emb@nerad_dir: identity
+  - pos_emb@guiding_pos: guiding_dense_grid
+  - dir_emb@guiding_dir: identity
+  - dir_emb@guiding_norm:
+  - _self_
+
+post_init:
+  function: radiance_net
+  kwargs:
+    width: 512
+    hidden: 4
+    scene_properties_input: true
+    position_embedding: ${rendering.nerad_pos}
+    direction_embedding: ${rendering.nerad_dir}
+    # automatically set
+    scene_min:
+    scene_max:
+  # auto set
+  residual_function:
+
+guiding_init:
+   function: guiding_net
+   kwargs:
+    #width: 512
+    width: 64
+    #hidden: 4
+    hidden: 3
+    scene_properties_input: true
+    position_embedding: ${rendering.guiding_pos}
+    direction_embedding: ${rendering.guiding_dir}
+    # automatically set
+    scene_min:
+    scene_max:
+  # auto set
+   guiding_residual_function:

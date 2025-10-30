@@ -1,0 +1,13 @@
+image:
+  name: image
+  step_size: 5
+  first_step: true
+  rendering:
+    # defaults to same as training
+    integrator:
+    post_init:
+    config:
+    spp:
+    width:
+    height:
+    guiding_init:
